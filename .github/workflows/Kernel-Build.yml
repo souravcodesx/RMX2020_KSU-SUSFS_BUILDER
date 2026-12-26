@@ -177,15 +177,15 @@ jobs:
           fi
           ./bin/clang --version | head -n1
 
-      # ---------------- KernelSU ----------------
-      - name: Setup sKernelSU
+      # ---------------- KernelSU-Next ----------------
+      - name: Setup KernelSU-Next
         if: ${{ inputs.kernel_type == 'KSU' }}
         run: |
           set -euo pipefail
           cd kernel
-          git clone --depth=1 -b master https://github.com/szyryjn911/sKernelSU.git KernelSU
+          git clone --depth=1 -b dev https://github.com/KernelSU-Next/KernelSU-Next.git KernelSU
           if [ ! -f KernelSU/kernel/Kconfig ]; then
-            echo "::error::KernelSU/kernel/Kconfig missing in szyryjn911/sKernelSU master"
+            echo "::error::KernelSU/kernel/Kconfig missing in KernelSU-Next dev"
             exit 1
           fi
           echo "KSU_SHA=$(git -C KernelSU rev-parse --short=8 HEAD)" >> "$GITHUB_ENV"
