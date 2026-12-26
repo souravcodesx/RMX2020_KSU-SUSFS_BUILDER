@@ -247,8 +247,12 @@ jobs:
           sed -i -E '/^(# )?CONFIG_(KSU(_TAMPER_SYSCALL_TABLE|_SUSFS[A-Z0-9_]*)?|NOMOUNT)[= ]/d' "$DEFCONFIG"
 
           if [ "$KERNEL_TYPE" = "KSU" ]; then
+            # KernelSU-Next's `config KSU` depends on KPROBES && EXT4_FS, else kconfig drops CONFIG_KSU
+            echo "CONFIG_KPROBES=y" >> "$DEFCONFIG"
+            echo "CONFIG_KPROBE_EVENTS=y" >> "$DEFCONFIG"
+            echo "CONFIG_HAVE_KPROBES=y" >> "$DEFCONFIG"
+            echo "CONFIG_EXT4_FS=y" >> "$DEFCONFIG"
             echo "CONFIG_KSU=y" >> "$DEFCONFIG"
-            echo "CONFIG_KSU_TAMPER_SYSCALL_TABLE=y" >> "$DEFCONFIG"
           fi
           if [ "$NOMOUNT" = "true" ]; then
             echo "CONFIG_NOMOUNT=y" >> "$DEFCONFIG"
