@@ -154,8 +154,8 @@ jobs:
           mkdir -p toolchains/neutron
           cd toolchains/neutron
           BASE=https://raw.githubusercontent.com/Neutron-Toolchains/clang-build-catalogue/main
-          TAG=$(curl -fsSL "$BASE/latest.txt" | grep -A1 '^\[tag\]' | tail -n1 | tr -d '[:space:]')
-          SHA=$(curl -fsSL "$BASE/${TAG}-info.txt" | grep -A1 '^\[shasum\]' | tail -n1 | tr -d '[:space:]')
+          TAG=$(curl -fsSL --retry 6 --retry-all-errors --retry-delay 5 "$BASE/latest.txt" | grep -A1 '^\[tag\]' | tail -n1 | tr -d '[:space:]')
+          SHA=$(curl -fsSL --retry 6 --retry-all-errors --retry-delay 5 "$BASE/${TAG}-info.txt" | grep -A1 '^\[shasum\]' | tail -n1 | tr -d '[:space:]')
           if [ -z "$TAG" ] || [ -z "$SHA" ]; then
             echo "::error::Could not resolve latest Neutron clang tag/sha"
             exit 1
