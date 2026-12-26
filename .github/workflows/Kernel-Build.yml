@@ -302,7 +302,6 @@ jobs:
 
           if [ "$KERNEL_TYPE" = "KSU" ]; then
             grep -q '^CONFIG_KSU=y' out/.config || { echo "::error::CONFIG_KSU is not enabled after defconfig (check drivers/Kconfig hookup)"; exit 1; }
-            grep -q '^CONFIG_KSU_TAMPER_SYSCALL_TABLE=y' out/.config || { echo "::error::CONFIG_KSU_TAMPER_SYSCALL_TABLE did not stick"; exit 1; }
           fi
           if [ "$NOMOUNT" = "true" ]; then
             grep -q '^CONFIG_NOMOUNT=y' out/.config || { echo "::error::CONFIG_NOMOUNT did not stick (check fs/Kconfig hookup)"; exit 1; }
@@ -327,7 +326,7 @@ jobs:
           RANGE_TAG="${RANGE//\~/-}"
 
           if [ "$KERNEL_TYPE" = "KSU" ]; then
-            KSU_TAG="sKernelSU"
+            KSU_TAG="KernelSU-Next"
             [ "$SUSFS" = "true" ] && KSU_TAG="${KSU_TAG}-SuSFS"
           else
             KSU_TAG="NoKSU"
